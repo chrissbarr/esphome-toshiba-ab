@@ -653,10 +653,6 @@ void ToshibaAbClimate::setup() {
     this->failed_crcs_sensor_->publish_state(0);
   }
   ESP_LOGD("toshiba", "Setting up ToshibaClimate...");
-  
-  // Initialize TX enable pin, set to LOW (receive mode)
-  pinMode(tx_enable_pin, OUTPUT);
-  digitalWrite(tx_enable_pin, LOW);
 
   // If autonomous mode is enabled, we need to send ping, E8 read, and external temp periodically
   // Send all these if autonomous mode is enabled using set_interval calls
